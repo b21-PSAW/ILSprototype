@@ -1,0 +1,153 @@
+/* src/App.css */
+
+/* 主容器使用 Flex 布局 */
+.auth-layout {
+    display: flex;
+    width: 100vw; /* 视口宽度，占满整个屏幕宽度 */
+    height: 100vh; /* 视口高度，占满整个屏幕高度 */
+}
+
+/* 左侧表单容器 */
+.form-container {
+    flex: 1; /* flex: 1 的意思是让它占据所有可用的空间 */
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+    padding: 20px; /* 给一点内边距，防止内容贴边 */
+}
+
+/* 右侧图片装饰面板 */
+.decorative-panel {
+    flex: 1; /* 也让它占据所有可用的空间，这样左右两边就均分了 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.decorative-panel img {
+    max-width: 110%;
+    max-height: 110%;
+    object-fit: contain;
+}
+
+/* 为了让你的登录/注册卡片在 form-container 里正常显示，
+   我们把全局 body 的居中样式去掉 */
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #FFFFFF;
+}
+
+/* 老师端布局：我们已用 .no-right 去掉右栏，这里确保是“侧栏 + 主区”两列 */
+.dashboard-layout.no-right {
+  grid-template-columns: 240px 1fr !important;
+}
+
+/* 两列内容区：左宽右窄；强制子项可缩放，避免某列塌成 0 */
+.two-col {
+  display: grid !important;
+  grid-auto-flow: row; /* 按行放置，先左后右 */
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) !important;
+  gap: 16px;
+  align-items: start;
+}
+.two-col > * { min-width: 0 !important; }  /* 关键：避免 min-content 挤爆 */
+
+/* 统计卡：桌面 3 列，中屏 2 列，小屏 1 列（排列稳定，不会“全竖排”） */
+.stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px;
+}
+@media (max-width: 1200px) { .stats-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+@media (max-width: 768px)  { .stats-grid { grid-template-columns: 1fr !important; } }
+
+/* 任何可能残留的居中容器/固定宽度，统统覆盖掉 */
+.container,
+.wrapper,
+.page-inner {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+/* 右侧栏如果还在 DOM 里且为空，直接隐藏，避免占位 */
+.right-sidebar:empty { display: none !important; }
+
+/* === Grade Submissions – small UI kit === */
+
+.card {
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.card-header { display: grid; gap: 12px; }
+.card-title { font-weight: 600; font-size: 16px; }
+
+/* 栅格（两列） */
+.row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+.col { display: grid; gap: 6px; }
+
+/* 表单控件 */
+.label { font-size: 12px; color: #666; }
+.input {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+.input:focus { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139,92,246,0.15); }
+
+/* 按钮 */
+.btn {
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn:hover { background: #f1f5f9; }
+.btn.ghost { background: #fff; }
+.btn.primary { background: #8b5cf6; border-color: #7c3aed; color: #fff; }
+.btn.primary:hover { background: #7c3aed; }
+
+/* 表格 */
+.table { display: grid; border: 1px solid #ececec; border-radius: 12px; overflow: hidden; }
+.table-head, .table-row {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr;
+  gap: 12px;
+  padding: 12px 14px;
+  align-items: center;
+}
+.table-head { background: #f9fafb; font-weight: 600; }
+.table-body { display: grid; }
+.table-row { border-top: 1px solid #f1f5f9; cursor: pointer; }
+.table-row:hover { background: #fafafa; }
+.table-row.is-active { background: #f5f3ff; }
+.primary { font-weight: 600; }
+.secondary { font-size: 12px; color: #6b7280; }
+.empty { padding: 20px; text-align: center; color: #6b7280; }
+
+/* PDF 预览容器 */
+.pdf-frame {
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 420px;
+}
+.pdf-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* 页面标题 */
+.page-title { font-size: 20px; font-weight: 700; margin: 0; }

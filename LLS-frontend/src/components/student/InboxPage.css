@@ -1,0 +1,471 @@
+.inbox-layout {
+  grid-template-columns: 250px minmax(0, 1fr);
+  background-color: #f5f5f5;
+  color: #111;
+}
+
+.inbox-main {
+  background: #fafafa;
+  padding: 18px 46px 32px;
+  display: grid;
+  gap: 24px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.inbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #e1e1e1;
+  padding-bottom: 14px;
+}
+
+.inbox-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.inbox-header span {
+  color: #6b6b6b;
+  font-size: 14px;
+}
+
+.inbox-compose {
+  border: none;
+  background: #111;
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.inbox-compose:hover {
+  background: #000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.inbox-shell {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.inbox-thread-list {
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 18px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.08);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.inbox-thread-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px 16px;
+  border-bottom: 1px solid #ececec;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6f6f6f;
+}
+
+.inbox-thread-scroll {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.inbox-thread-card {
+  padding: 18px 24px;
+  border: none;
+  background: #ffffff;
+  text-align: left;
+  display: grid;
+  gap: 10px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.inbox-thread-card:hover {
+  background: #f6f6f6;
+}
+
+.inbox-thread-card.active {
+  background: #111;
+  color: #ffffff;
+}
+
+.inbox-thread-card.active .inbox-thread-unread {
+  background: #dcdcdc;
+  color: #111;
+}
+
+.inbox-thread-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.inbox-thread-unread {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  letter-spacing: 0.06em;
+}
+
+.inbox-thread-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: inherit;
+  opacity: 0.75;
+}
+
+.inbox-thread-preview {
+  margin: 0;
+  font-size: 13px;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.inbox-message-pane {
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 18px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.08);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 0;
+}
+
+.inbox-empty-state {
+  margin: auto;
+  text-align: center;
+  color: #6a6a6a;
+  display: grid;
+  gap: 12px;
+  padding: 40px;
+}
+
+.inbox-empty-state h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #111;
+}
+
+.inbox-empty-state p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.inbox-message-scroll {
+  overflow-y: auto;
+  display: grid;
+  gap: 18px;
+  padding: 28px 30px 20px;
+}
+
+.inbox-message-card {
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 20px 22px;
+  background: #fafafa;
+  display: grid;
+  gap: 16px;
+}
+
+.inbox-message-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.inbox-message-card h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.inbox-message-card time {
+  font-size: 12px;
+  color: #6b6b6b;
+  font-variant-numeric: tabular-nums;
+}
+
+.inbox-message-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+  white-space: pre-wrap;
+}
+
+.inbox-message-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 30px 26px;
+}
+
+.inbox-message-footer button {
+  border: 1px solid #d0d0d0;
+  border-radius: 30px;
+  background: #fff;
+  padding: 10px 22px;
+  font-size: 13px;
+  color: #9a9a9a;
+  cursor: not-allowed;
+}
+
+.inbox-loading,
+.inbox-error,
+.inbox-empty {
+  padding: 24px;
+  text-align: center;
+  color: #6a6a6a;
+  font-size: 14px;
+}
+
+.inbox-error {
+  color: #d32f2f;
+}
+
+.inbox-empty p {
+  margin: 6px 0;
+}
+
+.inbox-feedback-course {
+  font-size: 13px;
+  color: #6b6b6b;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 8px;
+}
+
+/* Modal styles */
+.inbox-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.inbox-modal {
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.inbox-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.inbox-modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+}
+
+.inbox-modal-close {
+  border: none;
+  background: none;
+  font-size: 28px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.inbox-modal-close:hover {
+  background: #f0f0f0;
+  color: #111;
+}
+
+.inbox-modal-form {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inbox-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inbox-form-group label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #374151;
+}
+
+.inbox-form-group input,
+.inbox-form-group select,
+.inbox-form-group textarea {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.inbox-form-group input:focus,
+.inbox-form-group select:focus,
+.inbox-form-group textarea:focus {
+  outline: none;
+  border-color: #111;
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.1);
+}
+
+.inbox-form-group input:disabled,
+.inbox-form-group select:disabled,
+.inbox-form-group textarea:disabled {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.inbox-form-group textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.inbox-submit-message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.inbox-submit-message.success {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.inbox-submit-message.error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.inbox-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.inbox-modal-cancel,
+.inbox-modal-submit {
+  flex: 1;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.inbox-modal-cancel {
+  background-color: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.inbox-modal-cancel:hover:not(:disabled) {
+  background-color: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.inbox-modal-submit {
+  background-color: #111;
+  color: white;
+}
+
+.inbox-modal-submit:hover:not(:disabled) {
+  background-color: #000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.inbox-modal-submit:disabled,
+.inbox-modal-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 1200px) {
+  .inbox-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .inbox-thread-list {
+    order: 2;
+  }
+
+  .inbox-message-pane {
+    order: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .inbox-modal {
+    max-width: 100%;
+    border-radius: 0;
+    max-height: 100vh;
+  }
+
+  .inbox-modal-actions {
+    flex-direction: column;
+  }
+
+  .inbox-modal-cancel,
+  .inbox-modal-submit {
+    width: 100%;
+  }
+}

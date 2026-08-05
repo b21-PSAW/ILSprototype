@@ -1,0 +1,115 @@
+.assignments-main {
+  background-color: #fafafa;
+  padding: 32px 42px;
+  overflow-y: auto;
+  display: grid;
+  gap: 28px;
+}
+
+.assignments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 18px;
+}
+
+.assignments-header h1 {
+  margin: 0;
+  font-size: 26px;
+  color: #111;
+}
+
+.assignments-header span {
+  color: #6f6f6f;
+  font-size: 13px;
+}
+
+.assignments-group {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.assignments-group summary {
+  list-style: none;
+}
+
+.assignments-group-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid #e7e7e7;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.assignments-section {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.assignment-card {
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 6px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.assignment-card:hover {
+  border-color: #bfbfbf;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.assignment-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+}
+
+.assignment-card-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: #5a5a5a;
+  flex-wrap: wrap;
+}
+
+.assignment-card-status {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.assignment-card-status.missing {
+  color: #dd6565;
+}
+
+.assignment-card-status.late {
+  color: #6E97E4FF;
+}
+
+.assignment-card-status.submitted {
+  color: #4dac48;
+}
+
+.assignment-empty {
+  padding: 24px;
+  color: #6f6f6f;
+  text-align: center;
+  font-size: 14px;
+  border: 1px dashed #cccccc;
+  border-radius: 12px;
+  background: #fdfdfd;
+}

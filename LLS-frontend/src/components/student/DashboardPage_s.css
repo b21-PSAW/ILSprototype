@@ -1,0 +1,534 @@
+/* === 顶层三栏布局 === */
+.dashboard-layout {
+    display: grid;
+    /* 关键：定义三列的宽度。左(250px), 中(自动), 右(350px) */
+    grid-template-columns: 250px 1fr 350px;
+    height: 100vh;
+    background-color: #F6F7FB;
+    font-family: 'Inter', sans-serif;
+}
+
+/* === 区域一：左侧边栏 (保持不变) === */
+.sidebar {
+    background-color: #000000;
+    color: #dee2e6;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative; /* 为了账户面板定位 */
+}
+
+/* --- LOGO 区域 --- */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.sidelogo {
+    width: 50px;
+    height: auto;
+    filter: invert(1);
+    opacity(0.8);
+    margin: 0;
+}
+
+/* === 区域二：中间主内容区 === */
+.main-content {
+    padding: 30px 40px;
+    overflow-y: auto;/* 内容超长时允许滚动 */
+    background-color: #fafafa;
+}
+
+.main-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.welcome-header {
+    padding: 28px 32px;
+    border-radius: 22px;
+    background-color: #ffffff;
+    border: 1px solid #dfe0e1;
+    box-shadow: 0 12px 30px rgba(91, 93, 97, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.welcome-header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.current-date {
+    font-size: 15px;
+    color: #6B7280;
+    font-weight: 500;
+}
+
+.dashboard-section {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.enrolled-courses-card {
+    padding: 0;
+}
+
+.enrolled-courses-header {
+    padding: 26px 32px 18px;
+    border-bottom: 1px solid #EEF0F5;
+}
+
+.enrolled-courses-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1F2937;
+}
+
+.course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 24px 26px;
+}
+
+.course-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-radius: 18px;
+    background-color: #fafafa;
+    border: 1px solid #ebecf1;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-list-item:hover {
+    background-color: #f0f0f0;
+    box-shadow: 0 1px 16px rgba(238, 239, 243, 0.07);
+}
+
+.course-list-info h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.course-list-info p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #6B7280;
+}
+
+.course-list-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000000;
+    text-decoration: none;
+}
+
+.course-list-link:hover {
+    text-decoration: underline;
+}
+
+/*.search-bar {*/
+/*    position: relative;*/
+/*}*/
+
+/*!* 2. 把图标绝对定位到输入框的内部 *!*/
+/*.search-icon {*/
+/*    position: absolute;*/
+/*    top: 50%;*/
+/*    left: 18px;*/
+/*    transform: translateY(-50%); !* 再向上移动自身高度的50%，实现完美垂直居中 *!*/
+/*    color: #9CA3AF; !* 设置图标颜色为灰色 *!*/
+/*    font-size: 20px;*/
+/*}*/
+
+/*.search-bar input {*/
+/*    width: 340px;*/
+/*    height: 10px;*/
+/*    padding: 14px 20px 14px 48px;*/
+/*    border: 1px solid #fafafa;*/
+/*    border-radius: 999px;*/
+/*    background-color: #ffffff;*/
+/*    font-size: 15px;*/
+/*    margin-left: auto;*/
+/*    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);*/
+/*    transition: box-shadow 0.2s ease, border-color 0.2s ease;*/
+/*}*/
+
+/*.search-bar input:focus {*/
+/*    outline: none;*/
+/*    border-color: #b5b2b2;*/
+/*    box-shadow: 0 18px 38px rgba(84, 87, 87, 0.18);*/
+/*}*/
+
+/* === 区域三：右侧 To-Do List 栏 === */
+
+.right-sidebar {
+    padding: 30px 24px;
+    border-left: 1px solid #f6f8fa;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 0;
+    background-color: #fafafa;
+}
+
+/* === 通用卡片样式 (保持不变) === */
+.card {
+    border-radius: 22px;
+    padding: 24px;
+    border: 1px solid #dfe0e1;
+    box-shadow: 0 12px 32px rgba(160, 163, 165, 0.05);
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+
+.sidebar-card {
+    gap: 18px;
+}
+
+.todo-list-card h3,
+.quick-links-card h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.todo-list-card ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.todo-list-card li {
+    margin: 0;
+}
+
+
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background-color: #fafafa;
+    border: 1px solid #e3e1e1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-item:hover {
+    background-color: #f0f0f0;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.todo-item input {
+    width: 18px;
+    height: 18px;
+    accent-color: #000000;
+}
+
+.todo-item-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.todo-item-title {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 8px;
+    row-gap: 4px;
+    font-size: 16px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: #111827;
+}
+
+.todo-item-course {
+    margin-left: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6B7280;
+}
+
+.todo-item-meta {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+.quick-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quick-link-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background-color: #fafafa;
+    border: 1px solid #f4f0f0;
+    text-decoration: none;
+    color: #111827;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.quick-link-item:hover {
+    background-color: #f0f0f0;
+    box-shadow: 0 1px 16px rgb(231, 232, 232);
+    transform: translateY(-2px);
+}
+
+.quick-link-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.quick-link-description {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+.account-panel {
+    position: absolute; /* 绝对定位，让它脱离文档流，可以悬浮 */
+    top: 0;
+    left: 100%; /* 定位到 sidebar 的右侧边缘 */
+    width: 250px;
+    height: 100%;
+    background-color: #ffffff; /* 浅色背景 */
+    color: #212529; /* 深色文字 */
+    z-index: 1000; /* 确保它在最上层 */
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.3s ease-out;
+}
+
+/* 定义 slideIn 动画 */
+@keyframes slideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.close-panel-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    color: #6c757d;
+}
+
+.panel-profile {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.panel-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.panel-profile h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.panel-nav {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.panel-link {
+    display: flex;
+    align-items: center;
+    color: #212529;
+    text-decoration: none;
+    padding: 12px 5px;
+    font-size: 16px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.panel-link:hover {
+    background-color: #e9ecef;
+}
+
+.logout-button {
+    width: 150px;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #212529;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.logout-button:hover {
+    background-color: #e9ecef;
+}
+
+/* --- 账户区域和面板样式 (保持不变，确保功能正常) --- */
+.account-section { padding-bottom: 20px; margin-top: 10px; margin-bottom: 20px; border-bottom: 1px solid #495057; }
+.account-button { display: flex; align-items: center; width: 100%; background: none; border: none; color: #ffffff; padding: 10px; border-radius: 6px; cursor: pointer; text-align: left; font-size: 18px; font-weight: bold; transition: background-color 0.2s; }
+.account-button:hover { background-color: #343a40; }
+.sidebar-avatar { width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; border: 2px solid #fff; filter: invert(1) ;}
+.logo { font-size: 24px; font-weight: bold; margin-bottom: 30px; color: #ffffff; }
+.nav-menu { display: flex; flex-direction: column; }
+.nav-item { display: flex; align-items: center; color: #ffffff; text-decoration: none; padding: 12px 15px; margin-bottom: 10px; border-radius: 6px; transition: background-color 0.2s, color 0.2s; }
+.nav-icon {margin-right: 15px; font-size: 25px;}
+.nav-item:hover, .nav-item.active {background-color: #343a40;color: #ffffff; }
+.nav-item-button { background: none; border: none; width: 100%; text-align: left; font: inherit; cursor: pointer; color: inherit; display: flex; align-items: center; }
+
+.course-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
+    z-index: 1200;
+}
+
+.course-drawer {
+    width: min(380px, 90vw);
+    background: #f7f7f7;
+    padding: 32px 28px;
+    box-shadow: 6px 0 24px rgba(0, 0, 0, 0.18);
+    overflow-y: auto;
+    border-right: 1px solid #e2e2e2;
+    max-height: 100vh;
+}
+
+.course-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.course-drawer-header h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #111;
+}
+
+.course-drawer-close {
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #555;
+    line-height: 1;
+}
+
+.course-drawer-subtitle {
+    margin: 0 0 24px;
+    color: #666;
+    font-size: 16px;
+}
+
+.course-drawer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 20px;
+}
+
+.course-drawer-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+    color: #222;
+    padding: 14px 12px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.course-drawer-link h3 {
+    margin: 0;
+    font-size: 18px;
+    transition: color 0.2s ease;
+}
+
+.course-drawer-link p {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.course-drawer-link span {
+    font-size: 13px;
+    color: #777;
+}
+
+.course-drawer-link:hover {
+    background-color: #eaeaea;
+    color: #000;
+}
+
+.course-drawer-link:hover h3 {
+    color: #000;
+}
+
+.course-drawer-link.active {
+    background-color: #111;
+    color: #fff;
+}
+
+.course-drawer-link.active h3 {
+    color: #fff;
+}
+
+.course-drawer-link.active p,
+.course-drawer-link.active span {
+    color: #d0d0d0;
+}

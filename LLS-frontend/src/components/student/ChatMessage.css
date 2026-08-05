@@ -1,0 +1,60 @@
+.ask-ai-message {
+  max-width: min(720px, 100%);
+  padding: 16px 18px;
+  border-radius: 14px;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  background: #f6f6f6;
+  color: #1f1f1f;
+}
+
+.ask-ai-message.user {
+  justify-self: end;
+  background: #111;
+  color: #ffffff;
+}
+
+.ask-ai-message.assistant {
+  justify-self: start;
+}
+
+.ask-ai-message.thinking {
+  opacity: 0.85;
+}
+
+.message-sender {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.message-content p {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.toggle-expand-button {
+  justify-self: start;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ask-ai-message.user .toggle-expand-button {
+  color: #e3e3e3;
+}
+
+.toggle-expand-button:hover {
+  opacity: 0.8;
+}
+

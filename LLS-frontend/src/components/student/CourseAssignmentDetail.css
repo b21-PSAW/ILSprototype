@@ -1,0 +1,184 @@
+.assignment-detail-main {
+  background-color: #fafafa;
+  padding: 32px 42px;
+  overflow-y: auto;
+  display: grid;
+  gap: 28px;
+}
+
+.assignment-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.assignment-detail-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #111;
+}
+
+.assignment-detail-meta {
+  display: grid;
+  gap: 4px;
+  color: #5a5a5a;
+  font-size: 14px;
+  padding-top: 5px;
+}
+
+.assignment-status-chip {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.backAssignment-button {
+  border: 1px solid #d0d0d0;
+  background: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #000000;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.backAssignment-button:hover {
+  color: #535353;
+}
+
+.assignment-status-chip.missing {
+  background: #fbeaea;
+  color: #dd6565;
+}
+
+.assignment-status-chip.late {
+    background: #E9F0FFFF;
+    color: #6e97e4;
+}
+
+.assignment-status-chip.submitted {
+    background: #c5f1c9;
+    color: #4dac48;
+}
+
+.detail-card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.detail-card h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #111;
+}
+
+.detail-card p {
+  margin: 0;
+  line-height: 1.6;
+  color: #333;
+}
+
+.assignment-rubric table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.assignment-rubric th,
+.assignment-rubric td {
+  border: 1px solid #e6e6e6;
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.assignment-rubric th {
+  background: #f3f3f3;
+  font-weight: 700;
+}
+
+.assignment-upload {
+  display: grid;
+  gap: 12px;
+}
+
+.assignment-upload-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.assignment-upload-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.assignment-upload-hidden {
+  display: none;
+}
+
+.assignment-upload-trigger {
+  border: 2px dashed #c7c7c7;
+  border-radius: 12px;
+  padding: 20px 350px;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  color: #2f2f2f;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assignment-upload-trigger:hover {
+  border-color: #999;
+  background: #f8f8f8;
+}
+
+.assignment-upload-filename {
+  font-size: 13px;
+  color: #5a5a5a;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assignment-upload button {
+  border: none;
+  background: #0c0c0c;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.assignment-upload button:hover{
+  background-color: #403d3d;
+
+}
+
+.assignment-upload button :disabled{
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pdf-only-hint {
+  font-size: 13px;
+  color: #6f6f6f;
+}
